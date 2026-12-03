@@ -214,7 +214,7 @@ body.dark .qwrap input::placeholder{color:#8A8068}
 .led-del.arm{background:var(--red);border-color:var(--red);color:#fff;width:auto;padding:0 12px;border-radius:999px;font-size:13px;font-weight:700}
 .led-tools{display:flex;flex-wrap:wrap;gap:8px}
 .led-photo{display:block;width:100%;border-radius:10px}
-.srcbox p{margin:0}.srcbox .led-url{margin:0}.srcbox .btn:disabled{opacity:.6}
+.srcbox p{margin:0}.srcbox .led-url{margin:0}.srcbox .btn:disabled{opacity:.6}.srcbox textarea{font:inherit;font-size:14px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;resize:vertical;word-break:break-all}.srcbox ul{margin:0;padding-left:1.2em}.srcbox li{overflow-wrap:anywhere}
 .led-sync{margin:0 0 10px;font-size:15px}.led-sync.bad{color:var(--red)}
 .led-url{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:10px}
 .led-url input{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:100%;min-width:0}
@@ -225,12 +225,11 @@ body.dark .qwrap input::placeholder{color:#8A8068}
   <header class="a-cover"><button type="button" class="themebtn" id="themeBtn" aria-label="切換深色"></button><div class="a-stamp">HOKKAIDO<br>2027.03</div><h1>2027 雪北海道</h1><p>03/06 – 03/15 · 道東 TOMAMU 札幌 小樽</p><div class="a-chips"><button type="button" id="btnCost">花費</button><button type="button" id="btnPrep">行前準備</button><button type="button" id="btnSrc">資料來源</button></div><div class="a-tape"></div></header>
   <div class="topbar">
     <div class="qwrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">搜尋景點</label><input type="search" id="q" placeholder="搜尋景點，例如：摩周湖" autocomplete="off"><button type="button" class="qclear" id="qclear" aria-label="清除搜尋" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <div class="tabs" role="group" aria-label="分頁"><button type="button" data-t="trip" aria-pressed="true">行程</button><button type="button" data-t="near" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>附近景點</button><button type="button" data-t="all" aria-pressed="false">全部景點</button><button type="button" data-t="led" aria-pressed="false">記帳</button></div>
+    <div class="tabs" role="group" aria-label="分頁"><button type="button" data-t="trip" aria-pressed="true">行程</button><button type="button" data-t="near" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>附近景點</button><button type="button" data-t="all" aria-pressed="false">全部景點</button></div>
   </div>
   <div id="vTrip"></div>
   <div id="vNear" hidden></div>
   <div id="vAll" hidden></div>
-  <div id="vLed" hidden></div>
   <div id="vSearch" hidden></div>
   <p class="note" style="text-align:center;margin-top:24px">內容為旅遊參考，開放時間與票價請以現場公告為準。</p>
 </div>
@@ -357,7 +356,7 @@ const NOCAR_DAYS=[];
 const TRAVEL_K={car:"開車",walk:"步行",ship:"搭船",plane:"飛行",transit:"大眾運輸"};
 // ---- 花費與行前準備 ----
 const PAID=[],BUDGET=[],PREP=[],DEADLINES=[],BOOKED=[];
-const BUILTIN={"rows":[{"date":"03/06","area":"抵達・帶廣","time":"09:30","name":"桃園機場出發","type":"交通","spot":"","stay":"","leave":"","note":"","nextM":"215","nextK":"飛行","park":"","mapq":""},{"date":"03/06","area":"","time":"14:05","name":"新千歲機場","type":"交通","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/06","area":"","time":"","name":"豐田租車 新千歲機場","type":"交通","spot":"","stay":"","leave":"","note":"","nextM":"150","nextK":"開車","park":"","mapq":""},{"date":"03/06","area":"","time":"","name":"帶廣 豚丼晚餐","type":"餐廳","spot":"obihiro","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"不顯示","mapq":""},{"date":"03/06","area":"","time":"","name":"Dormy Inn 帶廣","type":"住宿","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"顯示","mapq":""},{"date":"03/07","area":"丹頂鶴・阿寒湖","time":"","name":"Dormy Inn 帶廣","type":"住宿","spot":"","stay":"","leave":"","note":"","nextM":"120","nextK":"開車","park":"","mapq":""},{"date":"03/07","area":"","time":"","name":"阿寒國際鶴中心","type":"景點","spot":"tancho","stay":"","leave":"","note":"","nextM":"60","nextK":"開車","park":"","mapq":""},{"date":"03/07","area":"","time":"","name":"あかん遊久の里 鶴雅","type":"住宿","spot":"akanko","stay":"","leave":"","note":"","nextM":"5","nextK":"步行","park":"","mapq":""},{"date":"03/07","area":"","time":"","name":"阿寒湖阿伊努村落","type":"景點","spot":"ainukotan","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/07","area":"","time":"20:00","name":"イコロ劇場 古式舞踊","type":"體驗","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/07","area":"","time":"21:00","name":"イコロ劇場 ロストカムイ","type":"體驗","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/08","area":"道東湖區","time":"","name":"あかん遊久の里 鶴雅","type":"住宿","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/08","area":"","time":"","name":"硫磺山","type":"景點","spot":"iozan","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/08","area":"","time":"","name":"屈斜路湖 砂湯","type":"景點","spot":"sunayu","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/08","area":"","time":"","name":"摩周湖第一展望台","type":"景點","spot":"mashuko","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/08","area":"","time":"","name":"通往天空之路","type":"景點","spot":"tennimichi","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/08","area":"","time":"","name":"Oshinkoshin 瀑布","type":"景點","spot":"oshinkoshin","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/08","area":"","time":"","name":"知床第一飯店","type":"住宿","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"顯示","mapq":"知床第一ホテル"},{"date":"03/09","area":"流冰・網走","time":"","name":"知床第一飯店","type":"住宿","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":"知床第一ホテル"},{"date":"03/09","area":"","time":"09:30","name":"知床流冰漫步","type":"體驗","spot":"ryuhyo","stay":"","leave":"","note":"","nextM":"90","nextK":"開車","park":"不顯示","mapq":""},{"date":"03/09","area":"","time":"15:30","name":"網走流冰破冰船 Aurora","type":"體驗","spot":"aurora","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/09","area":"","time":"","name":"東橫 INN 網走站前","type":"住宿","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":"東横INN オホーツク・網走駅前"},{"date":"03/10","area":"網走 → TOMAMU","time":"","name":"東橫 INN 網走站前","type":"住宿","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":"東横INN オホーツク・網走駅前"},{"date":"03/10","area":"","time":"","name":"博物館網走監獄","type":"景點","spot":"prison","stay":"","leave":"","note":"","nextM":"240","nextK":"開車","park":"","mapq":""},{"date":"03/10","area":"","time":"","name":"The Tower Adventure Base 取雪具","type":"體驗","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/10","area":"","time":"","name":"星野 TOMAMU The Tower","type":"住宿","spot":"tomamu","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"不顯示","mapq":""},{"date":"03/11","area":"單板第 1 天","time":"","name":"星野 TOMAMU The Tower","type":"住宿","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/11","area":"","time":"09:00","name":"SNOWLAND 單板課（上午）","type":"體驗","spot":"","stay":"","leave":"11:30","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/11","area":"","time":"11:30","name":"午休","type":"餐廳","spot":"","stay":"60","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/11","area":"","time":"12:30","name":"SNOWLAND 單板課（下午）","type":"體驗","spot":"","stay":"","leave":"15:00","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/11","area":"","time":"","name":"愛絲冰城","type":"景點","spot":"tomamu","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"不顯示","mapq":""},{"date":"03/12","area":"單板第 2 天","time":"","name":"星野 TOMAMU The Tower","type":"住宿","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/12","area":"","time":"09:00","name":"SNOWLAND 單板課（半天）","type":"體驗","spot":"","stay":"","leave":"12:00","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/12","area":"","time":"","name":"歸還雪具","type":"體驗","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/12","area":"","time":"15:00","name":"入住 Tower 2 家庭四人房","type":"住宿","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/12","area":"","time":"","name":"ミナミナビーチ・木林之湯","type":"體驗","spot":"tomamu","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"不顯示","mapq":""},{"date":"03/13","area":"TOMAMU → 札幌","time":"","name":"星野 TOMAMU The Tower","type":"住宿","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/13","area":"","time":"","name":"霧冰平台","type":"景點","spot":"tomamu","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"不顯示","mapq":""},{"date":"03/13","area":"","time":"11:00","name":"退房，泳池和溫泉","type":"體驗","spot":"","stay":"","leave":"","note":"","nextM":"120","nextK":"開車","park":"","mapq":""},{"date":"03/13","area":"","time":"","name":"札幌 西28丁目公寓","type":"住宿","spot":"","stay":"","leave":"","note":"","nextM":"20","nextK":"大眾運輸","park":"","mapq":"地下鉄 西28丁目駅"},{"date":"03/13","area":"","time":"","name":"薄野晚餐","type":"餐廳","spot":"susukino","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"不顯示","mapq":""},{"date":"03/14","area":"小樽","time":"","name":"札幌 西28丁目公寓","type":"住宿","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":"地下鉄 西28丁目駅"},{"date":"03/14","area":"","time":"","name":"小樽 壽司午餐","type":"餐廳","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"顯示","mapq":""},{"date":"03/14","area":"","time":"","name":"小樽運河・堺町通","type":"景點","spot":"otaru","stay":"","leave":"","note":"","nextM":"35","nextK":"開車","park":"不顯示","mapq":""},{"date":"03/14","area":"","time":"","name":"薄野晚餐","type":"餐廳","spot":"susukino","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"不顯示","mapq":""},{"date":"03/14","area":"","time":"","name":"札幌 西28丁目公寓","type":"住宿","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":"地下鉄 西28丁目駅"},{"date":"03/15","area":"回程","time":"","name":"札幌 西28丁目公寓","type":"住宿","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":"地下鉄 西28丁目駅"},{"date":"03/15","area":"","time":"","name":"二条市場","type":"景點","spot":"nijo","stay":"","leave":"","note":"","nextM":"60","nextK":"開車","park":"","mapq":""},{"date":"03/15","area":"","time":"","name":"豐田租車 新千歲機場還車","type":"交通","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/15","area":"","time":"15:20","name":"新千歲機場出發","type":"交通","spot":"","stay":"","leave":"","note":"","nextM":"225","nextK":"飛行","park":"","mapq":""},{"date":"03/15","area":"","time":"19:05","name":"桃園機場","type":"交通","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":""}],"paid":[],"budget":[],"prep":[{"kind":"清單","title":"","text":"租借雪具：每個人自己上網填 https://www.trunktools.jp/_app/tomamurental/"},{"kind":"清單","title":"","text":"每個人的身高、體重、鞋子公分數、哪隻腳在前（預約租借和填租借資料表單要用）"},{"kind":"清單","title":"","text":"排汗內衣褲（不要純棉）和刷毛或薄羽絨中層：TOMAMU 常低於零下 10 度"},{"kind":"清單","title":"","text":"高過小腿的長滑雪襪"},{"kind":"清單","title":"","text":"防水手套、毛帽：租全套會送；不租全套的人要自備（現場買各 ¥2,000）"},{"kind":"清單","title":"","text":"脖圍或面罩（雪場不租）"},{"kind":"清單","title":"","text":"防摔褲（護臀）、護膝、護腕：雪場不租，SNOWLAND 也請大家自備"},{"kind":"清單","title":"","text":"戴眼鏡的人：帶隱形眼鏡，或自備可以套眼鏡的護目鏡"},{"kind":"清單","title":"","text":"防曬乳、護唇膏"},{"kind":"清單","title":"","text":"泳衣：3/12 傍晚去ミナミナビーチ"},{"kind":"清單","title":"","text":"旅平險：確認有包含滑雪受傷"}]};
+const BUILTIN={"rows":[{"date":"03/06","area":"抵達・帶廣","time":"09:30","name":"桃園機場出發","type":"交通","spot":"","stay":"","leave":"","note":"","nextM":"215","nextK":"飛行","park":"","mapq":""},{"date":"03/06","area":"","time":"14:05","name":"新千歲機場","type":"交通","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/06","area":"","time":"","name":"豐田租車 新千歲機場","type":"交通","spot":"","stay":"","leave":"","note":"","nextM":"150","nextK":"開車","park":"","mapq":""},{"date":"03/06","area":"","time":"","name":"帶廣 豚丼晚餐","type":"餐廳","spot":"obihiro","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"不顯示","mapq":""},{"date":"03/06","area":"","time":"","name":"Dormy Inn 帶廣","type":"住宿","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"顯示","mapq":""},{"date":"03/07","area":"丹頂鶴・阿寒湖","time":"","name":"Dormy Inn 帶廣","type":"住宿","spot":"","stay":"","leave":"","note":"","nextM":"120","nextK":"開車","park":"","mapq":""},{"date":"03/07","area":"","time":"","name":"阿寒國際鶴中心","type":"景點","spot":"tancho","stay":"","leave":"","note":"","nextM":"60","nextK":"開車","park":"","mapq":""},{"date":"03/07","area":"","time":"","name":"あかん遊久の里 鶴雅","type":"住宿","spot":"akanko","stay":"","leave":"","note":"","nextM":"5","nextK":"步行","park":"","mapq":""},{"date":"03/07","area":"","time":"","name":"阿寒湖阿伊努村落","type":"景點","spot":"ainukotan","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/07","area":"","time":"20:00","name":"イコロ劇場 古式舞踊","type":"體驗","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/07","area":"","time":"21:00","name":"イコロ劇場 ロストカムイ","type":"體驗","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/08","area":"道東湖區","time":"","name":"あかん遊久の里 鶴雅","type":"住宿","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/08","area":"","time":"","name":"硫磺山","type":"景點","spot":"iozan","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/08","area":"","time":"","name":"屈斜路湖 砂湯","type":"景點","spot":"sunayu","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/08","area":"","time":"","name":"摩周湖第一展望台","type":"景點","spot":"mashuko","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/08","area":"","time":"","name":"通往天空之路","type":"景點","spot":"tennimichi","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/08","area":"","time":"","name":"Oshinkoshin 瀑布","type":"景點","spot":"oshinkoshin","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/08","area":"","time":"","name":"知床第一飯店","type":"住宿","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"顯示","mapq":"知床第一ホテル"},{"date":"03/09","area":"流冰・網走","time":"","name":"知床第一飯店","type":"住宿","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":"知床第一ホテル"},{"date":"03/09","area":"","time":"08:30","name":"知床流冰漫步","type":"體驗","spot":"ryuhyo","stay":"","leave":"","note":"","nextM":"90","nextK":"開車","park":"不顯示","mapq":"北海道斜里郡斜里町ウトロ東131"},{"date":"03/09","area":"","time":"15:30","name":"網走流冰破冰船 Aurora","type":"體驗","spot":"aurora","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/09","area":"","time":"","name":"東橫 INN 網走站前","type":"住宿","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":"東横INN オホーツク・網走駅前"},{"date":"03/10","area":"網走 → TOMAMU","time":"","name":"東橫 INN 網走站前","type":"住宿","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":"東横INN オホーツク・網走駅前"},{"date":"03/10","area":"","time":"","name":"博物館網走監獄","type":"景點","spot":"prison","stay":"","leave":"","note":"","nextM":"240","nextK":"開車","park":"","mapq":""},{"date":"03/10","area":"","time":"","name":"The Tower Adventure Base 取雪具","type":"體驗","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/10","area":"","time":"","name":"星野 TOMAMU The Tower","type":"住宿","spot":"tomamu","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"不顯示","mapq":""},{"date":"03/11","area":"單板第 1 天","time":"","name":"星野 TOMAMU The Tower","type":"住宿","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/11","area":"","time":"09:00","name":"SNOWLAND 單板課（上午）","type":"體驗","spot":"","stay":"","leave":"11:30","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/11","area":"","time":"11:30","name":"午休","type":"餐廳","spot":"","stay":"60","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/11","area":"","time":"12:30","name":"SNOWLAND 單板課（下午）","type":"體驗","spot":"","stay":"","leave":"15:00","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/11","area":"","time":"","name":"愛絲冰城","type":"景點","spot":"tomamu","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"不顯示","mapq":""},{"date":"03/12","area":"單板第 2 天","time":"","name":"星野 TOMAMU The Tower","type":"住宿","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/12","area":"","time":"09:00","name":"SNOWLAND 單板課（半天）","type":"體驗","spot":"","stay":"","leave":"12:00","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/12","area":"","time":"","name":"歸還雪具","type":"體驗","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/12","area":"","time":"15:00","name":"入住 Tower 2 家庭四人房","type":"住宿","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/12","area":"","time":"","name":"ミナミナビーチ・木林之湯","type":"體驗","spot":"tomamu","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"不顯示","mapq":""},{"date":"03/13","area":"TOMAMU → 札幌","time":"","name":"星野 TOMAMU The Tower","type":"住宿","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/13","area":"","time":"","name":"霧冰平台","type":"景點","spot":"tomamu","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"不顯示","mapq":""},{"date":"03/13","area":"","time":"11:00","name":"退房，泳池和溫泉","type":"體驗","spot":"","stay":"","leave":"","note":"","nextM":"120","nextK":"開車","park":"","mapq":""},{"date":"03/13","area":"","time":"","name":"札幌 西28丁目公寓","type":"住宿","spot":"","stay":"","leave":"","note":"","nextM":"20","nextK":"大眾運輸","park":"","mapq":"地下鉄 西28丁目駅"},{"date":"03/13","area":"","time":"","name":"薄野晚餐","type":"餐廳","spot":"susukino","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"不顯示","mapq":""},{"date":"03/14","area":"小樽","time":"","name":"札幌 西28丁目公寓","type":"住宿","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":"地下鉄 西28丁目駅"},{"date":"03/14","area":"","time":"","name":"小樽 壽司午餐","type":"餐廳","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"顯示","mapq":""},{"date":"03/14","area":"","time":"","name":"小樽運河・堺町通","type":"景點","spot":"otaru","stay":"","leave":"","note":"","nextM":"35","nextK":"開車","park":"不顯示","mapq":""},{"date":"03/14","area":"","time":"","name":"薄野晚餐","type":"餐廳","spot":"susukino","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"不顯示","mapq":""},{"date":"03/14","area":"","time":"","name":"札幌 西28丁目公寓","type":"住宿","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":"地下鉄 西28丁目駅"},{"date":"03/15","area":"回程","time":"","name":"札幌 西28丁目公寓","type":"住宿","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":"地下鉄 西28丁目駅"},{"date":"03/15","area":"","time":"","name":"二条市場","type":"景點","spot":"nijo","stay":"","leave":"","note":"","nextM":"60","nextK":"開車","park":"","mapq":""},{"date":"03/15","area":"","time":"","name":"豐田租車 新千歲機場還車","type":"交通","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":""},{"date":"03/15","area":"","time":"15:20","name":"新千歲機場出發","type":"交通","spot":"","stay":"","leave":"","note":"","nextM":"225","nextK":"飛行","park":"","mapq":""},{"date":"03/15","area":"","time":"19:05","name":"桃園機場","type":"交通","spot":"","stay":"","leave":"","note":"","nextM":"","nextK":"","park":"","mapq":""}],"paid":[],"budget":[],"prep":[{"kind":"清單","title":"","text":"租借雪具：每個人自己上網填 https://www.trunktools.jp/_app/tomamurental/"},{"kind":"清單","title":"","text":"每個人的身高、體重、鞋子公分數、哪隻腳在前（預約租借和填租借資料表單要用）"},{"kind":"清單","title":"","text":"排汗內衣褲（不要純棉）和刷毛或薄羽絨中層：TOMAMU 常低於零下 10 度"},{"kind":"清單","title":"","text":"高過小腿的長滑雪襪"},{"kind":"清單","title":"","text":"防水手套、毛帽：租全套會送；不租全套的人要自備（現場買各 ¥2,000）"},{"kind":"清單","title":"","text":"脖圍或面罩（雪場不租）"},{"kind":"清單","title":"","text":"防摔褲（護臀）、護膝、護腕：雪場不租，SNOWLAND 也請大家自備"},{"kind":"清單","title":"","text":"戴眼鏡的人：帶隱形眼鏡，或自備可以套眼鏡的護目鏡"},{"kind":"清單","title":"","text":"防曬乳、護唇膏"},{"kind":"清單","title":"","text":"泳衣：3/12 傍晚去ミナミナビーチ"},{"kind":"清單","title":"","text":"旅平險：確認有包含滑雪受傷"}]};
 
 const OVERPASS=["https://overpass-api.de/api/interpreter","https://overpass.private.coffee/api/interpreter","https://overpass.kumi.systems/api/interpreter"];
 async function fetchT(url,opts,ms){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);try{return await fetch(url,{...(opts||{}),signal:c.signal})}finally{clearTimeout(t)}}
@@ -558,8 +557,8 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("sheet").hidden)
 // ---- 分頁 ----
 let tab="trip";
 function setTab(t){tab=t;document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===t));
-  $("vTrip").hidden=t!=="trip";$("vNear").hidden=t!=="near";$("vAll").hidden=t!=="all";$("vLed").hidden=t!=="led";$("vSearch").hidden=true;
-  if(t==="near")findNear();if(t==="all")renderAll();if(t==="led"){renderLed();syncLed()}window.scrollTo(0,0)}
+  $("vTrip").hidden=t!=="trip";$("vNear").hidden=t!=="near";$("vAll").hidden=t!=="all";$("vSearch").hidden=true;
+  if(t==="near")findNear();if(t==="all")renderAll();window.scrollTo(0,0)}
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{$("q").value="";syncClear();setTab(b.dataset.t)});
 
 // ---- 行程資料（內建一份，連上試算表後以試算表為準）----
@@ -649,7 +648,7 @@ function syncClear(){$("qclear").hidden=!$("q").value}
 $("qclear").onclick=()=>{$("q").value="";syncClear();$("vSearch").hidden=true;setTab(tab);$("q").focus()};
 $("q").addEventListener("input",()=>{syncClear();const q=$("q").value.trim();
   if(!q){$("vSearch").hidden=true;setTab(tab);return}
-  $("vTrip").hidden=$("vNear").hidden=$("vAll").hidden=$("vLed").hidden=true;$("vSearch").hidden=false;
+  $("vTrip").hidden=$("vNear").hidden=$("vAll").hidden=true;$("vSearch").hidden=false;
   const ql=q.toLowerCase();const hits=SPOTS.filter(s=>(s.zh+s.ja+s.short+s.pref).toLowerCase().includes(ql));
   $("vSearch").innerHTML=`<section class="a-day"><h2 class="grp-h">收錄的景點</h2>${hits.length?`<ul class="tiles">${hits.map(tile).join("")}</ul>`:`<p class="note">收錄的景點裡沒有這個地方。</p>`}</section><section class="a-day" id="wsBox"><h2 class="grp-h">維基百科</h2><p class="note">${q.length<2?"再多打一個字就會查維基百科。":"正在查維基百科…"}</p></section>`;
   hydratePhotos($("vSearch"));$("vSearch").querySelectorAll(".tile").forEach(b=>b.onclick=()=>openStory(SPOTS.find(s=>s.id===b.dataset.id)));
@@ -703,134 +702,25 @@ async function findNear(){
   let d=false;try{const s=localStorage.getItem("hokkaido-theme");d=s?s==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches}catch(e){}
   apply(d);b.onclick=()=>{d=!d;apply(d);try{localStorage.setItem("hokkaido-theme",d?"dark":"light")}catch(e){}}})();
 
-// ---- 記帳（資料存在這台裝置的瀏覽器裡）----
-const LKEY="hokkaido-ledger-v1",RKEY="hokkaido-rate";
-const CATS=["餐飲","交通","購物","門票體驗","住宿","其他"];
-let led=[];try{led=JSON.parse(localStorage.getItem(LKEY)||"[]")||[]}catch(e){}
-let ledMsg="";
-function saveLed(){try{localStorage.setItem(LKEY,JSON.stringify(led));return true}catch(e){return false}}
-function getRate(){let r=0.21;try{const v=parseFloat(localStorage.getItem(RKEY));if(v>0)r=v}catch(e){}return r}
-function idb(){return new Promise((res,rej)=>{let r;try{r=indexedDB.open("hokkaido-ledger",1)}catch(e){return rej(e)}r.onupgradeneeded=()=>r.result.createObjectStore("photos");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
-async function photoOp(mode,fn){const db=await idb();return new Promise((res,rej)=>{const t=db.transaction("photos",mode);const q=fn(t.objectStore("photos"));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)})}
-const photoPut=(id,d)=>photoOp("readwrite",s=>s.put(d,id));
-const photoGet=id=>photoOp("readonly",s=>s.get(id));
-const photoDel=id=>photoOp("readwrite",s=>s.delete(id));
-function shrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const k=Math.min(1,1280/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",0.7))};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("img"))};im.src=u})}
-function todayISO(){const n=new Date();return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0")}
-const yen=n=>"¥"+Math.round(n).toLocaleString("en-US");
-const fmtAmt=e=>e.cur==="TWD"?nt(Math.round(e.amt)):yen(e.amt);
-function ledTotals(){let jpy=0,twd=0;led.forEach(e=>{if(e.cur==="TWD")twd+=e.amt;else jpy+=e.amt});return{jpy,twd}}
-function saveFile(name,text,type){const blob=new Blob([text],{type});
-  try{const f=new File([blob],name,{type});if(window.matchMedia("(pointer:coarse)").matches&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:name}).catch(()=>{});return}}catch(e){}
-  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
-function ledCSV(){const r=getRate();const q=s=>'"'+String(s??"").replace(/"/g,'""')+'"';
-  const rows=[["日期","項目","類別","金額","幣別","付款方式","換算台幣"]].concat(led.slice().sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id)).map(e=>[e.date,e.name,e.cat,e.amt,e.cur==="TWD"?"TWD":"JPY",e.pay,Math.round(e.cur==="TWD"?e.amt:e.amt*r)]));
-  return "﻿"+rows.map(x=>x.map(q).join(",")).join("\r\n")}
-async function ledBackup(){const photos={};for(const e of led){if(e.photo){try{const d=await photoGet(e.id);if(d)photos[e.id]=d}catch(x){}}}return JSON.stringify({app:"hokkaido-ledger",v:1,rate:getRate(),entries:led,photos})}
-async function ledImport(file){const j=JSON.parse(await file.text());if(!j||j.app!=="hokkaido-ledger"||!Array.isArray(j.entries))throw new Error("format");
-  const have=new Set(led.map(e=>e.id));let n=0;
-  for(const e of j.entries){if(!e||!e.id||have.has(e.id))continue;const ok=typeof e.amt==="number"&&/^\d{4}-\d\d-\d\d$/.test(e.date||"");if(!ok)continue;
-    led.push({id:String(e.id),date:e.date,amt:e.amt,cur:e.cur==="TWD"?"TWD":"JPY",cat:CATS.includes(e.cat)?e.cat:"其他",name:String(e.name||""),pay:e.pay==="刷卡"?"刷卡":"現金",photo:!!(e.photo&&j.photos&&j.photos[e.id])});
-    if(j.photos&&typeof j.photos[e.id]==="string"&&j.photos[e.id].startsWith("data:image/")){try{await photoPut(String(e.id),j.photos[e.id])}catch(x){}}n++}
-  saveLed();return n}
-// ---- Google 試算表同步 ----
-const UKEY="hokkaido-sheet-url",DKEY="hokkaido-ledger-del";
+// ---- Google 試算表同步（行程資料）----
+const UKEY="hokkaido-sheet-url";
 function sheetURL(){try{return localStorage.getItem(UKEY)||""}catch(e){return""}}
-function getDelq(){try{return JSON.parse(localStorage.getItem(DKEY)||"[]")||[]}catch(e){return[]}}
-function setDelq(a){try{localStorage.setItem(DKEY,JSON.stringify(a))}catch(e){}}
 let syncing=false,syncMsg="",syncErr=false;
-function setSync(m,err){syncMsg=m;syncErr=!!err;const el=document.getElementById("lSync");if(el){el.textContent=syncText();el.classList.toggle("bad",syncErr)}}
-function syncText(){if(!sheetURL())return syncErr&&syncMsg?syncMsg:"還沒連到試算表，帳目只存在這支手機。";const n=led.filter(e=>!e.s).length+getDelq().length;return (syncMsg||"已連到試算表，行程和帳目以試算表為準。")+(n&&!syncing?`（還有 ${n} 筆變更等待上傳）`:"")}
+function syncText(){if(!sheetURL())return"還沒連到試算表。";return syncMsg||"已連到試算表，行程以試算表為準。"}
 async function sheetCall(body){const r=await fetchT(sheetURL(),body?{method:"POST",body:JSON.stringify(body)}:{},45000);if(!r.ok)throw new Error("http");const j=await r.json();if(!j||!j.ok)throw new Error("bad");return j}
 async function syncLed(){
-  if(!sheetURL()||syncing)return;syncing=true;setSync("同步中…");let ok=false;
-  try{
-    let dq=getDelq();for(const id of dq.slice()){await sheetCall({action:"del",id});dq=dq.filter(x=>x!==id);setDelq(dq)}
-    for(const e of led.filter(x=>!x.s)){let photo=null;if(e.photo){try{photo=await photoGet(e.id)}catch(x){}}
-      const j=await sheetCall({action:"add",entry:{id:e.id,date:e.date,name:e.name,cat:e.cat,amt:e.amt,cur:e.cur,pay:e.pay},photo:photo||null});
-      e.s=1;if(typeof j.photoUrl==="string"&&j.photoUrl)e.photoUrl=j.photoUrl;saveLed()}
-    const j=await sheetCall(null);if(!Array.isArray(j.entries))throw new Error("bad");
-    if(j.trip&&applyTrip(j.trip)){tripFromSheet=true;try{localStorage.setItem(TKEY,JSON.stringify(j.trip))}catch(e){}renderTrip()}
-    const local=new Map(led.map(e=>[e.id,e])),gone=new Set(getDelq());
-    const merged=j.entries.filter(r=>r&&r.id&&!gone.has(String(r.id))).map(r=>{const o=local.get(String(r.id));return{id:String(r.id),date:/^\d{4}-\d\d-\d\d$/.test(r.date)?r.date:(o?o.date:todayISO()),amt:Number(r.amt)||0,cur:r.cur==="TWD"?"TWD":"JPY",cat:CATS.includes(r.cat)?r.cat:"其他",name:String(r.name||""),pay:r.pay==="刷卡"?"刷卡":"現金",photo:!!(o&&o.photo),photoUrl:/^https:\/\//.test(r.photoUrl||"")?r.photoUrl:"",s:1}});
-    const ids=new Set(merged.map(e=>e.id));
-    led=merged.concat(led.filter(e=>!e.s&&!ids.has(e.id)));saveLed();ok=true;
-    const n=new Date();setSync(`已和試算表同步（${String(n.getHours()).padStart(2,"0")}:${String(n.getMinutes()).padStart(2,"0")}）。`);
-  }catch(e){setSync(navigator.onLine===false?"現在沒有網路，帳目先存在手機，有網路後按「立即同步」。":"連不到試算表，帳目先存在手機。確認網址正確、網路正常後按「立即同步」。",true)}
-  finally{syncing=false;if(typeof tab!=="undefined"&&tab==="led"&&!$("vLed").hidden)refreshLed();if(ok&&(led.some(e=>!e.s)||getDelq().length))setTimeout(syncLed,300)}
+  if(!sheetURL()||syncing)return;syncing=true;syncErr=false;syncMsg="同步中…";
+  try{const j=await sheetCall(null);if(!j.trip||!applyTrip(j.trip))throw new Error("bad");
+    tripFromSheet=true;try{localStorage.setItem(TKEY,JSON.stringify(j.trip))}catch(e){}renderTrip();
+    const n=new Date();syncMsg=`已和試算表同步（${String(n.getHours()).padStart(2,"0")}:${String(n.getMinutes()).padStart(2,"0")}）。`}
+  catch(e){syncErr=true;syncMsg=navigator.onLine===false?"現在沒有網路，先顯示上次存在手機的內容。":"連不到試算表，先顯示上次存在手機的內容。確認網址正確、網路正常後再按「立即同步」。"}
+  finally{syncing=false}
 }
-function refreshLed(){const f=$("lPhoto");if(f&&f.files&&f.files.length){setSync(syncMsg,syncErr);return}
-  const ids=["lDate","lCat","lCur","lAmt","lName","lPay","lUrl"],v={};ids.forEach(i=>{const el=document.getElementById(i);if(el)v[i]=el.value});
-  const act=document.activeElement&&document.activeElement.id;renderLed();
-  ids.forEach(i=>{const el=document.getElementById(i);if(el&&v[i]!=null)el.value=v[i]});if(act&&ids.includes(act)){const el=document.getElementById(act);if(el)el.focus()}}
-function renderLed(){
-  const r=getRate(),t=ledTotals();
-  const paidT=PAID.filter(x=>x[2]!=="¥").reduce((s,x)=>s+x[1],0),paidJ=PAID.filter(x=>x[2]==="¥").reduce((s,x)=>s+x[1],0);
-  const all=Math.round(paidT+t.twd+(paidJ+t.jpy)*r);
-  const days=[...new Set(led.map(e=>e.date))].sort().reverse();
-  $("vLed").innerHTML=`<div class="led">
-  <section class="led-card"><h2>記一筆</h2>
-    <form class="led-form" id="ledForm" novalidate>
-      <label>日期<input type="date" id="lDate" value="${todayISO()}" required></label>
-      <label>類別<select id="lCat">${CATS.map(c=>`<option>${c}</option>`).join("")}</select></label>
-      <label class="full">金額<span class="led-amt"><select id="lCur" aria-label="幣別"><option value="JPY">¥ 日圓</option><option value="TWD">NT$ 台幣</option></select><input type="text" inputmode="decimal" id="lAmt" placeholder="例如 1800" autocomplete="off" required></span></label>
-      <label class="full">項目<input type="text" id="lName" placeholder="例如 豚丼晚餐" autocomplete="off" maxlength="60"></label>
-      <label>付款方式<select id="lPay"><option>現金</option><option>刷卡</option></select></label>
-      <label>收據照片（可不附）<input type="file" id="lPhoto" accept="image/*"></label>
-      <p class="led-err full" id="lErr" role="alert" hidden></p>
-      <button type="submit" class="btn full">記下來</button>
-    </form>
-  </section>
-  <section class="led-card"><h2>合計</h2>
-    <table class="led-sum"><tbody>
-      <tr><td>旅途中記的帳</td><td>${yen(t.jpy)}${t.twd?`<br>＋ ${nt(Math.round(t.twd))}`:""}</td></tr>${["現金","刷卡"].map(k=>{const es=led.filter(e=>e.pay===k);if(!es.length)return"";const j=es.filter(e=>e.cur!=="TWD").reduce((s,e)=>s+e.amt,0),w=es.filter(e=>e.cur==="TWD").reduce((s,e)=>s+e.amt,0);return `<tr class="sub"><td>　其中${k}</td><td>${j||!w?yen(j):""}${j&&w?" ＋ ":""}${w?nt(Math.round(w)):""}</td></tr>`}).join("")}
-      <tr><td>出發前已付（機票、住宿、教練）</td><td>${nt(paidT)}${paidJ?`<br>＋ ${yen(paidJ)}`:""}</td></tr>
-      <tr class="sum"><td>整趟合計（換算台幣）</td><td>約 ${nt(all)}</td></tr>
-    </tbody></table>
-    <div class="led-rate"><label for="lRate">匯率：1 日圓 =</label><input type="text" inputmode="decimal" id="lRate" value="${r}"><span>台幣</span></div>
-  </section>
-  <section class="led-card"><h2>明細</h2>
-    ${led.length?days.map(d=>{const es=led.filter(e=>e.date===d);const j=es.filter(e=>e.cur!=="TWD").reduce((s,e)=>s+e.amt,0),w=es.filter(e=>e.cur==="TWD").reduce((s,e)=>s+e.amt,0);
-      return `<div class="led-day"><span>${d.slice(5).replace("-","/")}</span><span>${j?yen(j):""}${j&&w?" ＋ ":""}${w?nt(Math.round(w)):""}</span></div><ul class="led-list">${es.map(e=>`<li>${e.photo?`<button type="button" class="led-thumb" data-ph="${esc(e.id)}" aria-label="看收據照片"></button>`:e.photoUrl?`<a class="led-thumb link" href="${esc(e.photoUrl)}" target="_blank" rel="noopener" aria-label="在雲端硬碟看收據照片">${ICON.cam}</a>`:""}<span class="tx"><b>${esc(e.name||e.cat)}</b><small>${esc(e.cat)}・${esc(e.pay)}</small></span><span class="am">${fmtAmt(e)}</span><button type="button" class="led-del" data-del="${esc(e.id)}" aria-label="刪除這筆">${ICON.x}</button></li>`).join("")}</ul>`}).join(""):`<p class="note">還沒有記帳。上面填好金額按「記下來」就會出現在這裡。</p>`}
-  </section>
-  <section class="led-card"><h2>Google 試算表</h2>
-    <p class="led-sync${syncErr?" bad":""}" id="lSync" role="status">${esc(syncText())}</p>
-    ${sheetURL()?`<div class="led-tools"><button type="button" class="btn ghost" id="lSyncNow">立即同步</button><button type="button" class="btn ghost" id="lUrlOff">中斷連線</button></div><input type="hidden" id="lUrl" value=""><button type="button" id="lUrlSave" hidden></button>`
-    :`<label class="led-url">試算表連線網址<input type="url" id="lUrl" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" autocapitalize="off" spellcheck="false"></label><div class="led-tools"><button type="button" class="btn ghost" id="lUrlSave">連線</button></div><p class="note" style="margin-top:8px">連上後，行程筆記、訂單資訊和花費會從你的 Google 試算表讀進來，每記一筆帳也會自動寫回去，換手機或清瀏覽器資料都不會不見。這個網址不要給別人。</p>`}
-  </section>
-  <section class="led-card"><h2>匯出與備份</h2>
-    <div class="led-tools"><button type="button" class="btn ghost" id="lCsv">匯出消費明細（CSV）</button><button type="button" class="btn ghost" id="lBak">備份檔（含照片）</button><label class="btn ghost" style="display:inline-flex;align-items:center;cursor:pointer">匯入備份<input type="file" id="lImp" accept="application/json,.json" style="position:absolute;width:1px;height:1px;opacity:0"></label></div>
-    <p class="note" style="margin-top:10px" id="lMsg">${esc(ledMsg)||"沒連試算表的話，帳目只存在這支手機的這個瀏覽器裡，清除瀏覽器資料或換手機就會不見；連了試算表就不用另外備份。"}</p>
-  </section></div>`;
-  ledMsg="";
-  $("vLed").querySelectorAll("[data-ph]").forEach(b=>{photoGet(b.dataset.ph).then(d=>{if(d)b.style.backgroundImage=`url(${d})`}).catch(()=>{});b.onclick=async()=>{let d=null;try{d=await photoGet(b.dataset.ph)}catch(e){}const e=led.find(x=>x.id===b.dataset.ph);openSheet(e?(e.name||e.cat):"收據",`<div class="story">${d?`<img class="led-photo" src="${d}" alt="收據照片">`:`<p class="note">找不到這張照片。</p>`}</div>`)}});
-  $("vLed").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(!b.classList.contains("arm")){b.classList.add("arm");b.textContent="確定刪除";setTimeout(()=>{if(b.isConnected){b.classList.remove("arm");b.innerHTML=ICON.x}},4000);return}
-    const id=b.dataset.del;const was=led.find(e=>e.id===id);if(was&&was.s&&sheetURL())setDelq(getDelq().concat(id));led=led.filter(e=>e.id!==id);saveLed();photoDel(id).catch(()=>{});renderLed();syncLed()});
-  $("ledForm").onsubmit=async ev=>{ev.preventDefault();const err=$("lErr");const show=m=>{err.textContent=m;err.hidden=false};
-    const amt=parseFloat($("lAmt").value.replace(/[,，\s]/g,""));const date=$("lDate").value;
-    if(!(amt>0)){show("金額要填大於 0 的數字。");$("lAmt").focus();return}
-    if(!/^\d{4}-\d\d-\d\d$/.test(date)){show("請選日期。");$("lDate").focus();return}
-    const e={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),date,amt,cur:$("lCur").value,cat:$("lCat").value,name:$("lName").value.trim(),pay:$("lPay").value,photo:false};
-    const f=$("lPhoto").files[0];
-    if(f){try{await photoPut(e.id,await shrink(f));e.photo=true}catch(x){ledMsg="這筆記下來了，但照片存不進去（這個瀏覽器不讓存照片，或空間滿了）。"}}
-    led.push(e);if(!saveLed()){led.pop();show("存不進去：瀏覽器的儲存空間滿了或被關掉了。");return}
-    renderLed();syncLed()};
-  $("lRate").onchange=()=>{const v=parseFloat($("lRate").value);if(v>0){try{localStorage.setItem(RKEY,String(v))}catch(e){}}renderLed()};
-  $("lCsv").onclick=()=>{if(!led.length){$("lMsg").textContent="還沒有帳目可以匯出。";return}saveFile("北海道記帳_"+todayISO()+".csv",ledCSV(),"text/csv")};
-  $("lBak").onclick=async()=>{if(!led.length){$("lMsg").textContent="還沒有帳目可以備份。";return}saveFile("北海道記帳備份_"+todayISO()+".json",await ledBackup(),"application/json")};
-  $("lImp").onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{const n=await ledImport(f);ledMsg=`匯入完成，新增 ${n} 筆（已經有的不會重複）。`}catch(e){ledMsg="這個檔案不是記帳備份檔，沒有匯入。"}renderLed();syncLed()};
-  $("lUrlSave").onclick=()=>{const u=$("lUrl").value.trim();if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)){setSync("網址格式不對。要貼「網頁應用程式」的網址，開頭是 https://script.google.com/macros/s/，結尾是 /exec。",true);return}
-    try{localStorage.setItem(UKEY,u)}catch(e){setSync("這個瀏覽器不讓存設定，沒辦法連線。",true);return}syncMsg="";renderLed();syncLed()};
-  if($("lSyncNow"))$("lSyncNow").onclick=()=>syncLed();
-  if($("lUrlOff"))$("lUrlOff").onclick=()=>{try{localStorage.removeItem(UKEY);localStorage.removeItem(TKEY)}catch(e){}location.reload()};
-}
-try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
-
 renderTrip();setTab("trip");
 
 // ---- 花費、行前準備 ----
 const nt=n=>"NT$"+n.toLocaleString("en-US");
-const NEEDSHEET=`<p class="note">這部分是私人資料，沒有放在公開的頁面裡。到「記帳」分頁連上 Google 試算表後就會顯示。</p>`;
+const NEEDSHEET=`<p class="note">這部分是私人資料，沒有放在公開的頁面裡。點封面的「資料來源」連上 Google 試算表後就會顯示。</p>`;
 $("btnCost").onclick=()=>openSheet("花費",`<div class="story">${PAID.length?`<section><h4>目前已付（每人）</h4><table class="tbl"><tbody>${PAID.map(r=>`<tr><td>${esc(r[0])}</td><td class="num">${r[2]==="¥"?"¥"+r[1].toLocaleString("en-US"):nt(r[1])}</td></tr>`).join("")}<tr class="sum"><td>合計</td><td class="num">${nt(PAID.filter(r=>r[2]!=="¥").reduce((s,r)=>s+r[1],0))}${PAID.some(r=>r[2]==="¥")?`<br>＋ ¥${PAID.filter(r=>r[2]==="¥").reduce((s,r)=>s+r[1],0).toLocaleString("en-US")}`:""}</td></tr></tbody></table></section>`:""}
 ${BUDGET.length?`<section><h4>整趟預算估計（每人）</h4><table class="tbl"><thead><tr><th>項目</th><th class="num">其他 5 人</th><th class="num">單人房（Luke）</th></tr></thead><tbody>${BUDGET.map(r=>`<tr class="${/小計|合計/.test(r[0])?"sum":""}"><td>${esc(r[0])}</td><td class="num">${esc(r[1])}</td><td class="num">${esc(r[2])}</td></tr>`).join("")}</tbody></table><p class="note">預算是方案 A 文件裡的估計值；已付金額是實際付款。</p></section>`:""}${!PAID.length&&!BUDGET.length?NEEDSHEET:""}</div>`);
 $("btnPrep").onclick=()=>openSheet("行前準備",`<div class="story">${BOOKED.length?`<section><h4>已訂的住宿</h4><ul>${BOOKED.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></section>`:""}${DEADLINES.length?`<section><h4>取消期限與提醒</h4><table class="tbl"><tbody>${DEADLINES.map(r=>`<tr><td class="nw"><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td></tr>`).join("")}</tbody></table></section>`:""}${PREP.length?`<section><h4>出發前在台灣準備</h4><ul>${PREP.map(p=>`<li>${linkify(p)}</li>`).join("")}</ul><p class="note">暖暖包到日本便利商店買就好。</p></section>`:""}${!BOOKED.length&&!DEADLINES.length?NEEDSHEET:""}</div>`);
@@ -838,9 +728,10 @@ $("btnPrep").onclick=()=>openSheet("行前準備",`<div class="story">${BOOKED.l
 const SKEY="hokkaido-skip-src";
 function okSheetURL(u){return /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)}
 function srcHTML(msg,bad){const on=!!sheetURL();return `<div class="story srcbox">
-  ${on?`<p>已連到你的 Google 試算表，行程筆記、花費和帳目都以試算表為準。</p><p class="led-sync${syncErr?" bad":""}">${esc(syncText())}</p>
-    <div class="led-tools"><button type="button" class="btn" id="sSync">立即同步</button><button type="button" class="btn ghost" id="sOff">中斷連線</button></div>`
-  :`<p>這個頁面本身只有簡化的行程。完整的筆記、訂單資訊、花費和記帳都放在你自己的 Google 試算表裡，貼上試算表的連線網址就會讀進來。</p>
+  ${on?`<p>已連到你的 Google 試算表，行程筆記和花費都以試算表為準。</p><p class="led-sync${syncErr?" bad":""}">${esc(syncText())}</p>
+    <div class="led-tools"><button type="button" class="btn" id="sSync">立即同步</button><button type="button" class="btn ghost" id="sOff">中斷連線</button></div>
+    <label class="led-url" style="margin-top:6px">更新碼（Claude 整理好的變更）<textarea id="sPatch" rows="3" placeholder="HK1:…" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea></label><div class="led-tools"><button type="button" class="btn ghost" id="sPatchGo">預覽更新內容</button></div>`
+  :`<p>這個頁面本身只有簡化的行程。完整的筆記、訂單資訊和花費都放在你自己的 Google 試算表裡，貼上試算表的連線網址就會讀進來。</p>
     <label class="led-url">試算表連線網址<input type="url" id="sUrl" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
     <p class="led-sync bad" id="sMsg" role="alert" ${msg?"":"hidden"}>${esc(msg||"")}</p>
     <div class="led-tools"><button type="button" class="btn" id="sGo">連線</button><button type="button" class="btn ghost" id="sSkip">先看簡化行程</button></div>
@@ -855,6 +746,7 @@ function openSrc(msg){openSheet("資料來源",srcHTML(msg));
       else{openSrc();updSrcBtn()}};
     $("sSkip").onclick=()=>{try{localStorage.setItem(SKEY,"1")}catch(e){}closeSheet()}}
   if($("sSync"))$("sSync").onclick=async()=>{$("sSync").disabled=true;$("sSync").textContent="同步中…";await syncLed();openSrc()};
+  if($("sPatchGo"))$("sPatchGo").onclick=()=>openPatch($("sPatch").value);
   if($("sOff"))$("sOff").onclick=()=>{try{localStorage.removeItem(UKEY);localStorage.removeItem(TKEY)}catch(e){}location.reload()}}
 function updSrcBtn(){const b=$("btnSrc");if(b)b.textContent=sheetURL()?"資料來源 ✓":"資料來源"}
 (function(){const b=$("btnSrc");if(!b)return;b.onclick=()=>openSrc();
@@ -862,6 +754,39 @@ function updSrcBtn(){const b=$("btnSrc");if(b)b.textContent=sheetURL()?"資料�
   updSrcBtn();
   let skipped=false;try{skipped=!!localStorage.getItem(SKEY)}catch(e){}
   if(!sheetURL()&&!skipped)openSrc()})();
+// ---- 更新碼：把整理好的變更寫進試算表 ----
+const FLD={date:"日期",area:"區域",time:"時間",name:"站名",type:"類型",spot:"景點代號",stay:"停留",leave:"離開時間",note:"筆記",nextM:"到下一站時間",nextK:"交通方式",park:"停車場",mapq:"地圖關鍵字"};
+function readPatch(code){
+  const m=/HK1:([A-Za-z0-9_\-]+)/.exec(String(code||"").replace(/\s+/g,""));if(!m)return null;
+  try{const b=atob(m[1].replace(/-/g,"+").replace(/_/g,"/"));const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+    const j=JSON.parse(new TextDecoder().decode(u));return j&&j.v===1&&Array.isArray(j.ops)&&j.ops.length&&j.ops.length<=200?j:null}catch(e){return null}}
+function patchLine(o){const d=s=>String(s||"").replace(/^0/,"").replace("/0","/");const money=x=>(String(x.cur).toUpperCase()==="JPY"?"¥":"NT$")+Number(x.amt).toLocaleString("en-US");
+  if(o.op==="setStop")return `修改 ${d(o.date)}「${o.name}」：${Object.keys(o.set||{}).map(k=>FLD[k]||k).join("、")}`;
+  if(o.op==="addStop")return `新增一站 ${d(o.stop&&o.stop.date)}「${o.stop&&o.stop.name}」`;
+  if(o.op==="delStop")return `刪除 ${d(o.date)}「${o.name}」`;
+  if(o.op==="paidSet")return `花費：${o.name} ${money(o)}`;
+  if(o.op==="paidDel")return `刪除花費：${o.name}`;
+  if(o.op==="prepAdd")return `行前準備（${o.kind||"清單"}）新增：${o.title?o.title+" ":""}${o.text}`;
+  if(o.op==="prepDel")return `行前準備刪除：${o.text}`;
+  return "看不懂的項目（會略過）"}
+function openPatch(code,msg){
+  const p=readPatch(code);
+  openSheet("套用更新",`<div class="story srcbox">${!sheetURL()?`<p>要先連上試算表才能套用更新。請到封面的「資料來源」連線後，再開一次這個連結或重新貼上更新碼。</p>`
+    :p?`<p>這份更新會改你試算表裡的這些地方：</p><ul>${p.ops.map(o=>`<li>${esc(patchLine(o))}</li>`).join("")}</ul><p class="led-sync${msg&&msg.bad?" bad":""}" id="pMsg" role="status" ${msg?"":"hidden"}>${esc(msg?msg.t:"")}</p><div class="led-tools">${msg&&msg.done?"":`<button type="button" class="btn" id="pGo">套用到試算表</button>`}<button type="button" class="btn ghost" id="pNo">${msg&&msg.done?"關閉":"先不要"}</button></div>`
+    :`<p class="led-sync bad">這段更新碼讀不出來，可能沒有複製完整。請整段重新複製（開頭是 HK1:）。</p>`}</div>`);
+  if($("pNo"))$("pNo").onclick=closeSheet;
+  if($("pGo"))$("pGo").onclick=async()=>{const b=$("pGo");b.disabled=true;b.textContent="套用中…";
+    try{const j=await sheetCall({action:"trip_patch",ops:p.ops});const miss=(j.missed||[]).length;
+      await syncLed();
+      openPatch(code,miss?{t:`套用了 ${j.applied} 項，有 ${miss} 項在試算表裡找不到對應的列（站名或日期可能被改過）：${(j.missed||[]).map(i=>patchLine(p.ops[i])).join("；")}`,bad:true,done:true}:{t:`完成，${j.applied} 項都寫進試算表了。`,done:true})}
+    catch(e){openPatch(code,{t:"套用失敗。可能是沒有網路，或試算表的指令碼還不是最新版（要貼上新版並在「管理部署作業」更新成新版本）。",bad:true})}}}
+(function(){let c="";try{const m=/[#&]patch=([^&]+)/.exec(location.hash);if(m){c=decodeURIComponent(m[1]);history.replaceState(null,"",location.pathname+location.search)}}catch(e){}
+  if(c)openPatch(c)})();
+window.addEventListener("hashchange",()=>{let u="",c="";
+  try{const m=/[#&]src=([^&]+)/.exec(location.hash);if(m)u=decodeURIComponent(m[1]);const n=/[#&]patch=([^&]+)/.exec(location.hash);if(n)c=decodeURIComponent(n[1]);
+    if(m||n)history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+  if(u&&okSheetURL(u)){try{localStorage.setItem(UKEY,u)}catch(e){}updSrcBtn();closeSheet();syncLed()}
+  if(c)openPatch(c)});
 if(sheetURL())syncLed();
 </script>
 </body></html>
